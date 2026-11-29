@@ -74,7 +74,7 @@ class Query extends \yii\db\Query implements QueryInterface
 
     /**
      * @param AbstractConnection|null $db
-     * @return array|null
+     * @return mixed
      */
     public function one($db = null)
     {
@@ -93,7 +93,7 @@ class Query extends \yii\db\Query implements QueryInterface
 
     /**
      * @param AbstractConnection|null $db
-     * @return array
+     * @return mixed
      */
     public function all($db = null)
     {

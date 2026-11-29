@@ -40,6 +40,12 @@
     </UndefinedClass>
   </file>
   <file src="src/Query.php">
+    <LessSpecificImplementedReturnType>
+      <code><![CDATA[mixed]]></code>
+      <code><![CDATA[mixed]]></code>
+      <code><![CDATA[mixed]]></code>
+      <code><![CDATA[mixed]]></code>
+    </LessSpecificImplementedReturnType>
     <UndefinedThisPropertyAssignment>
       <code><![CDATA[$this->fields]]></code>
       <code><![CDATA[$this->fields]]></code>
