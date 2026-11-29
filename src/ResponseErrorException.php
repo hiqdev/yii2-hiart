@@ -31,7 +31,8 @@ class ResponseErrorException extends Exception
     public function __construct($message, ResponseInterface $response, $code = 0, \Exception $previous = null)
     {
         $this->response = $response;
-        parent::__construct($message, $this->getErrorInfo(), $code, $previous);
+        parent::__construct($message, $this->getErrorInfo(), '', $previous);
+        $this->code = $code;
     }
 
     /**

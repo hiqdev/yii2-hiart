@@ -82,7 +82,7 @@ class DebugPanel extends Panel implements ViewContextInterface
         $messages = $this->data['messages'];
         $timings = [];
         $stack = [];
-        $groups = ArrayHelper::index($messages, 1, 0);
+        $groups = ArrayHelper::index($messages, '1', '0');
         foreach ($groups as $token => $logs) {
             if (count($logs) !== 2) {
                 continue;

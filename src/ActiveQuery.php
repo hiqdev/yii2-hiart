@@ -16,6 +16,7 @@ use yii\db\ActiveQueryInterface;
 use yii\db\ActiveQueryTrait;
 use yii\db\ActiveRelationTrait;
 use yii\db\BaseActiveRecord;
+use yii\db\ExpressionInterface;
 
 class ActiveQuery extends Query implements ActiveQueryInterface
 {
@@ -62,7 +63,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
 
     /**
      * Creates a DB command that can be used to execute this query.
-     * @param null $db the DB connection used to create the DB command.
+     * @param AbstractConnection|null $db the DB connection used to create the DB command.
      * If null, the DB connection returned by [[modelClass]] will be used.
      * @return Command the created DB command instance
      * @throws \Exception
@@ -193,7 +194,9 @@ class ActiveQuery extends Query implements ActiveQueryInterface
             $parent = $this;
 
             if (!isset($relations[$name])) {
-                $relations[$name] = $relation = $primaryModel->getRelation($name);
+                /** @var ActiveQuery $relation */
+                $relation = $primaryModel->getRelation($name);
+                $relations[$name] = $relation;
                 if ($callback !== null) {
                     $callback($relation);
                 }
@@ -229,7 +232,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
     }
 
     /**
-     * @param array|string $columns
+     * @param array|string|ExpressionInterface $columns
      * @return $this
      */
     public function addSelect($columns): self
@@ -250,7 +253,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
     /**
      * Executes query and returns a single row of result.
      *
-     * @param AbstractConnection $db the DB connection used to create the DB command.
+     * @param AbstractConnection|null $db the DB connection used to create the DB command.
      * If null, the DB connection returned by [[modelClass]] will be used.
      * @return ActiveRecord|array|null a single row of query result. Depending on the setting of [[asArray]],
      * the query result may be either an array or an ActiveRecord object. Null will be returned
@@ -266,6 +269,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
         if ($row === null) {
             return null;
         }
+        /** @var non-empty-array<ActiveRecord> $models */
         $models = $this->populate([$row]);
 
         return reset($models);
@@ -273,7 +277,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
 
     /**
      * Executes query and returns all results as an array.
-     * @param AbstractConnection $db the DB connection used to create the DB command.
+     * @param AbstractConnection|null $db the DB connection used to create the DB command.
      * If null, the DB connection returned by [[modelClass]] will be used.
      * @return array|ActiveRecord[] the query results. If the query results in nothing, an empty array will be returned.
      */
@@ -401,6 +405,7 @@ class ActiveQuery extends Query implements ActiveQueryInterface
             }
 
             $closure = $joinsMap[$key];
+            /** @var ActiveQuery $relation */
             $relation = $model->getRelation($key);
             $relationClass = $relation->modelClass;
 

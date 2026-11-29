@@ -30,6 +30,8 @@ use yii\db\QueryInterface;
  *      - join: data how to join with other entities
  * - other standard query options provided with QueryTrait:
  *      - where, limit, offset, orderBy, indexBy.
+ *
+ * @method static prepare(QueryBuilderInterface|\yii\db\QueryBuilder $builder)
  */
 class Query extends \yii\db\Query implements QueryInterface
 {
@@ -55,7 +57,7 @@ class Query extends \yii\db\Query implements QueryInterface
     }
 
     /**
-     * @param null $db
+     * @param AbstractConnection|null $db
      * @throws \Exception
      * @return Command
      */
@@ -70,6 +72,10 @@ class Query extends \yii\db\Query implements QueryInterface
         return $db->createCommand($commandConfig);
     }
 
+    /**
+     * @param AbstractConnection|null $db
+     * @return array|null
+     */
     public function one($db = null)
     {
         return $this->searchOne($db);
@@ -85,6 +91,10 @@ class Query extends \yii\db\Query implements QueryInterface
         return $this->limit(1)->addOption('batch', false)->search($db);
     }
 
+    /**
+     * @param AbstractConnection|null $db
+     * @return array
+     */
     public function all($db = null)
     {
         $rows = $this->searchAll($db);
@@ -132,6 +142,9 @@ class Query extends \yii\db\Query implements QueryInterface
         return (int) $this->searchAll($db);
     }
 
+    /**
+     * @param AbstractConnection|null $db
+     */
     public function exists($db = null)
     {
         return !empty(self::one($db));

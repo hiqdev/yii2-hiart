@@ -25,7 +25,7 @@ class Response extends AbstractResponse
     protected $rawData;
 
     /**
-     * @var array[]
+     * @var array<array-key, list<string>>
      */
     protected $headers = [];
 
@@ -44,7 +44,7 @@ class Response extends AbstractResponse
      *
      * @param AbstractRequest $request
      * @param string $rawBody the raw response, returned by `curl_exec()` method
-     * @param array $info the cURL information, returned by `curl_getinfo()` method
+     * @param array{header_size: int, ...<string, mixed>} $info the cURL information, returned by `curl_getinfo()` method
      * @param string $error the cURL error message, if present. Empty string otherwise.
      * @param int $errorCode the cURL error code, if present. Integer `0` otherwise.
      * @throws ResponseErrorException
@@ -63,7 +63,7 @@ class Response extends AbstractResponse
     }
 
     /**
-     * @return mixed|string
+     * @return string
      */
     public function getRawData()
     {
@@ -99,8 +99,8 @@ class Response extends AbstractResponse
      * Parses raw response and returns parsed information.
      *
      * @param string $data the raw response
-     * @param array $info the curl information (result of `gurl_getinfo` call)
-     * @return array array with the following keys will be returned:
+     * @param array{header_size: int, ...<string, mixed>} $info the curl information (result of `gurl_getinfo` call)
+     * @return array{data: string, statusCode: string, reasonPhrase: string, headers?: array<array-key, list<string>>} array with the following keys will be returned:
      *  - data: string, response data;
      *  - headers: array, response headers;
      *  - statusCode: string, the response status-code;
@@ -149,7 +149,7 @@ class Response extends AbstractResponse
      *
      * ```php
      * ['Location' => ['http://example.com'], 'Expires' => ['Thu, 01 Jan 1970 00:00:00 GMT']]
-     * @return array
+     * @return array<array-key, list<string>>
      */
     public function getHeaders()
     {

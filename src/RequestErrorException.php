@@ -31,7 +31,8 @@ class RequestErrorException extends Exception
     public function __construct($message, RequestInterface $request, $code = 0, \Exception $previous = null)
     {
         $this->request = $request;
-        parent::__construct($message, $this->getErrorInfo(), $code, $previous);
+        parent::__construct($message, $this->getErrorInfo(), '', $previous);
+        $this->code = $code;
     }
 
     /**

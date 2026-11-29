@@ -49,8 +49,8 @@ class Request implements RequestCreatorInterface
     }
 
     public $tryClasses = [
-        \hiqdev\hiart\guzzle\Request::class,
-        \hiqdev\hiart\httpclient\Request::class,
+        'hiqdev\\hiart\\guzzle\\Request',
+        'hiqdev\\hiart\\httpclient\\Request',
         \hiqdev\hiart\curl\Request::class,
         \hiqdev\hiart\stream\Request::class,
     ];

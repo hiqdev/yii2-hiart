@@ -37,7 +37,7 @@ class DebugAction extends \yii\base\Action
         $this->controller->loadData($tag);
 
         $timings = $this->panel->getTimings();
-        ArrayHelper::multisort($timings, 3, SORT_DESC);
+        ArrayHelper::multisort($timings, '3', SORT_DESC);
 
         if (!isset($timings[$logId])) {
             throw new HttpException(404, 'Log message not found.');

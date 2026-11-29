@@ -41,7 +41,7 @@ class Timing
     public static function buildAll(DebugPanel $panel)
     {
         $rawTimings = $panel->getTimings();
-        ArrayHelper::multisort($rawTimings, 3, SORT_DESC);
+        ArrayHelper::multisort($rawTimings, '3', SORT_DESC);
 
         $timings = [];
         foreach ($rawTimings as $logId => $rawTiming) {

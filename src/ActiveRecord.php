@@ -59,7 +59,7 @@ class ActiveRecord extends BaseActiveRecord
      * of the [[\yii\db\ActiveRecordInterface|ActiveRecordInterface]] this methods returns an array instead of a
      * single string.
      *
-     * @return string[] array of primary key attributes. Only the first element of the array will be used.
+     * @return non-empty-list<string> array of primary key attributes. Only the first element of the array will be used.
      */
     public static function primaryKey()
     {
@@ -140,6 +140,7 @@ class ActiveRecord extends BaseActiveRecord
 
         $values = $this->getDirtyAttributes($attributes);
         $data   = array_merge($values, $options, ['id' => $this->getOldPrimaryKey()]);
+        /** @var array{id: mixed, ...<array-key, mixed>} $result */
         $result = $this->query('insert', $data);
 
         $pk        = static::primaryKey()[0];
