@@ -37,5 +37,12 @@
         <PossiblyUnusedReturnValue errorLevel="suppress" />
 
         <MissingOverrideAttribute errorLevel="suppress" />
+
+        <UndefinedClass>
+            <errorLevel type="suppress">
+                <referencedClass name="hiqdev\hiart\guzzle\Request"/>
+                <referencedClass name="hiqdev\hiart\httpclient\Request"/>
+            </errorLevel>
+        </UndefinedClass>
     </issueHandlers>
 </psalm>
