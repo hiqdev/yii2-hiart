@@ -78,13 +78,13 @@ abstract class AbstractConnection extends Component implements ConnectionInterfa
     protected $_errorChecker;
 
     /**
-     * @param null $name
+     * @param string|null $dbname
      * @return ConnectionInterface|AbstractConnection
      */
-    public static function getDb($name = null, $class = ConnectionInterface::class)
+    public static function getDb($dbname = null, $class = ConnectionInterface::class)
     {
-        if ($name) {
-            return Yii::$app->get($name);
+        if ($dbname) {
+            return Yii::$app->get($dbname);
         }
         if (Yii::$container->hasSingleton($class)) {
             return Yii::$container->get($class);

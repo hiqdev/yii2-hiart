@@ -24,7 +24,7 @@ class ManualResponse extends AbstractResponse
     protected $data;
 
     /**
-     * @var array[]
+     * @var string[][]
      */
     protected $headers = [];
 
@@ -41,7 +41,7 @@ class ManualResponse extends AbstractResponse
     /**
      * @param AbstractRequest $request
      * @param mixed $data
-     * @param array $headers
+     * @param string[][] $headers
      * @param string $statusCode
      * @param string $reasonPhrase
      */
@@ -102,7 +102,7 @@ class ManualResponse extends AbstractResponse
      *
      * ```php
      * ['Location' => ['http://example.com'], 'Expires' => ['Thu, 01 Jan 1970 00:00:00 GMT']]
-     * @return array
+     * @return string[][]
      */
     public function getHeaders()
     {

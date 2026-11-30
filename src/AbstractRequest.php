@@ -38,7 +38,7 @@ abstract class AbstractRequest implements RequestInterface
     protected $dbname;
 
     /**
-     * @var array request method
+     * @var string request method
      */
     protected $method;
     protected $uri;
@@ -213,9 +213,9 @@ abstract class AbstractRequest implements RequestInterface
         return $this->getParts();
     }
 
-    public function unserialize(string $serialized): void
+    public function unserialize(string $data): void
     {
-        $this->__unserialize(unserialize($serialized));
+        $this->__unserialize(unserialize($data));
     }
 
     public function __unserialize(array $serialized): void
@@ -270,7 +270,7 @@ abstract class AbstractRequest implements RequestInterface
     }
 
     /**
-     * @return AbstractConnection|ConnectionInterface
+     * @return AbstractConnection
      */
     public function getDb()
     {

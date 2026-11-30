@@ -2,6 +2,7 @@
 
 namespace hiqdev\hiart\helpers;
 
+use hiqdev\hiart\AbstractRequest;
 use hiqdev\hiart\RequestInterface;
 
 final class Request2Curl
@@ -25,6 +26,9 @@ final class Request2Curl
 
     public const CONTENT_TYPE_UNKNOWN = 'unknown';
 
+    /**
+     * @param AbstractRequest $request
+     */
     public function __construct(RequestInterface $request)
     {
         $this->method = $request->getMethod();

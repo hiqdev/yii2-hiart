@@ -59,7 +59,7 @@ class ActiveRecord extends BaseActiveRecord
      * of the [[\yii\db\ActiveRecordInterface|ActiveRecordInterface]] this methods returns an array instead of a
      * single string.
      *
-     * @return string[] array of primary key attributes. Only the first element of the array will be used.
+     * @return non-empty-list<string> array of primary key attributes. Only the first element of the array will be used.
      */
     public static function primaryKey()
     {
@@ -140,6 +140,7 @@ class ActiveRecord extends BaseActiveRecord
 
         $values = $this->getDirtyAttributes($attributes);
         $data   = array_merge($values, $options, ['id' => $this->getOldPrimaryKey()]);
+        /** @var array{id: mixed, ...<array-key, mixed>} $result */
         $result = $this->query('insert', $data);
 
         $pk        = static::primaryKey()[0];
@@ -156,6 +157,7 @@ class ActiveRecord extends BaseActiveRecord
 
     /**
      * {@inheritdoc}
+     * @return bool
      */
     public function delete($options = [])
     {
@@ -172,6 +174,9 @@ class ActiveRecord extends BaseActiveRecord
         return $result === false ? false : true;
     }
 
+    /**
+     * @return int|bool
+     */
     public function update($runValidation = true, $attributeNames = null, $options = [])
     {
         if ($runValidation && !$this->validate($attributeNames)) {
@@ -181,6 +186,9 @@ class ActiveRecord extends BaseActiveRecord
         return $this->updateInternal($attributeNames, $options);
     }
 
+    /**
+     * @return int|bool
+     */
     protected function updateInternal($attributes = null, $options = [])
     {
         if (!$this->beforeSave(false)) {
@@ -322,7 +330,7 @@ class ActiveRecord extends BaseActiveRecord
     /**
      * {@inheritdoc}
      *
-     * @return ActiveQueryInterface|ActiveQuery the relational query object. If the relation does not exist
+     * @return ActiveQueryInterface|ActiveQuery|null the relational query object. If the relation does not exist
      *                                          and `$throwException` is false, null will be returned.
      */
     public function getRelation($name, $throwException = true)

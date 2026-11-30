@@ -23,10 +23,13 @@ class Command extends \yii\base\Component
     public $db;
 
     /**
-     * @var RequestInterface request object
+     * @var AbstractRequest request object
      */
     protected $request;
 
+    /**
+     * @param AbstractRequest $request
+     */
     public function setRequest(RequestInterface $request)
     {
         $this->request = $request;

@@ -41,6 +41,10 @@ class Response extends AbstractResponse
         return $this->rawData;
     }
 
+    /**
+     * @param string $name the header name
+     * @return array|null
+     */
     public function getHeader($name)
     {
         $name = strtolower($name);

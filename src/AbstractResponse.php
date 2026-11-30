@@ -15,7 +15,7 @@ use yii\helpers\Json;
 abstract class AbstractResponse implements ResponseInterface
 {
     /**
-     * @var RequestInterface
+     * @var AbstractRequest
      */
     protected $request;
 
@@ -96,8 +96,8 @@ abstract class AbstractResponse implements ResponseInterface
     }
 
     /**
-     * @param $name
-     * @return array
+     * @param string $name
+     * @return array|null
      */
     abstract public function getHeader($name);
 
